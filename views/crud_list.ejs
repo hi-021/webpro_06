@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= system.title %></title>
+  <link rel="stylesheet" href="/public/apps.css">
+</head>
+<body>
+  <main class="container">
+    <p><a href="/">アプリ一覧へ戻る</a></p>
+    <h1><%= system.title %></h1>
+    <p><a class="button" href="<%= baseUrl %>/create">＋ <%= system.singular %>を追加</a></p>
+    <table>
+      <thead><tr>
+        <% for (const column of system.columns) { %><th><%= column.label %></th><% } %>
+        <th>操作</th>
+      </tr></thead>
+      <tbody>
+        <% for (const record of system.records) { %>
+          <tr>
+            <% for (const column of system.columns) { %>
+              <td><%= record[column.key] %><% if (column.key === "carNumber") { %>号車<% } %></td>
+            <% } %>
+            <td class="actions">
+              <a href="<%= baseUrl %>/<%= record.id %>">詳細</a>
+              <a href="<%= baseUrl %>/<%= record.id %>/edit">編集</a>
+              <a href="<%= baseUrl %>/<%= record.id %>/delete">削除</a>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+    <% if (system.records.length === 0) { %><p class="empty">登録されたデータはありません。</p><% } %>
+  </main>
+</body>
+</html>
