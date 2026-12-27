@@ -2,19 +2,16 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Webアプリ一覧</title>
   <link rel="stylesheet" href="/public/apps.css">
 </head>
 <body>
-  <main class="container">
-    <h1>データ表示アプリ</h1>
-    <p>利用するアプリを選んでください。</p>
-    <ul class="app-list">
-      <% for (const key of Object.keys(systems)) { %>
-        <li><a href="/<%= key %>"><%= systems[key].title %></a></li>
-      <% } %>
-    </ul>
-  </main>
+  <h1>データ表示アプリ</h1>
+  <p>利用するアプリを選んでください。</p>
+  <ul>
+    <li><a href="/tamagotchi">たまごっち図鑑</a></li>
+    <li><a href="/convenience">近所のコンビニ一覧</a></li>
+    <li><a href="/bullettrain">超特急メンバー紹介</a></li>
+  </ul>
 </body>
 </html>

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>キャラクターの詳細</title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/tamagotchi">一覧へ戻る</a></p>
+  <h1><%= data.name %> の詳細</h1>
+  <p>ID：<%= data.id %></p>
+  <p>キャラクター名：<%= data.name %></p>
+  <p>性格：<%= data.personality %></p>
+  <p>好きな食べ物：<%= data.favoriteFood %></p>
+  <p>嫌いな食べ物：<%= data.dislikedFood %></p>
+  <p>特徴：<%= data.description %></p>
+  <p><a href="/tamagotchi/edit/<%= number %>">編集</a></p>
+</body>
+</html>

@@ -1,48 +1,39 @@
 body {
-  margin: 0;
-  padding: 32px 16px;
-  color: #222;
-  background: #f4f6f8;
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  margin: 20px;
+  color: #000;
+  background: #fff;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
 .container {
   max-width: 900px;
-  margin: 0 auto;
-  padding: 28px;
-  background: #fff;
 }
 
-h1 { margin-top: 0; }
-table { width: 100%; border-collapse: collapse; background: #fff; }
-th, td { padding: 10px; border: 1px solid #bbb; text-align: left; }
-th { background: #edf1f5; }
-label { font-weight: bold; }
-input, textarea { width: min(100%, 520px); padding: 8px; font: inherit; }
-textarea { min-height: 90px; }
-button, .button {
-  display: inline-block;
-  padding: 9px 14px;
-  border: 1px solid #285f93;
-  border-radius: 4px;
-  color: #fff;
-  background: #316fa8;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
+table {
+  border-collapse: collapse;
 }
-.secondary { color: #222; border-color: #aaa; background: #eee; }
-.actions { white-space: nowrap; }
-.actions a { margin-right: 8px; }
-.app-list { padding-left: 20px; line-height: 2.2; }
-.empty { padding: 18px; color: #555; }
-.error { padding: 10px; color: #8c1b1b; background: #fff0f0; }
-dl { display: grid; grid-template-columns: 170px 1fr; }
-dt, dd { margin: 0; padding: 10px; border-bottom: 1px solid #ddd; }
-dt { font-weight: bold; }
-@media (max-width: 600px) {
-  .container { padding: 18px; }
-  .actions { white-space: normal; }
-  dl { grid-template-columns: 1fr; }
-  dd { padding-top: 0; }
+
+th,
+td {
+  padding: 5px 8px;
+  border: 1px solid #777;
+  text-align: left;
+}
+
+input,
+textarea {
+  font: inherit;
+}
+
+textarea {
+  width: 360px;
+  height: 80px;
+}
+
+.actions a {
+  margin-right: 8px;
+}
+
+.app-list {
+  line-height: 2;
 }

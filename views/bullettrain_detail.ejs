@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>メンバーの詳細</title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/bullettrain">一覧へ戻る</a></p>
+  <h1><%= data.name %> の詳細</h1>
+  <p>ID：<%= data.id %></p>
+  <p>メンバー名：<%= data.name %></p>
+  <p>号車番号：<%= data.carNumber %></p>
+  <p>パフォーマンス担当：<%= data.performanceRole %></p>
+  <p>個人担当：<%= data.personalRole %></p>
+  <p>メンバーカラー：<%= data.color %></p>
+  <p>生年月日：<%= data.birthday %></p>
+  <p>出身地：<%= data.birthplace %></p>
+  <p>紹介文：<%= data.description %></p>
+  <p><a href="/bullettrain/edit/<%= number %>">編集</a></p>
+</body>
+</html>

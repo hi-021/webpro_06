@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title><%= title %></title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/bullettrain">一覧へ戻る</a></p>
+  <h1><%= title %></h1>
+  <% if (error !== "") { %><p><%= error %></p><% } %>
+  <form action="<%= action %>" method="POST">
+    <p>メンバー名：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>号車番号：<input type="number" name="carNumber" min="1" step="1" value="<%= data.carNumber %>" required></p>
+    <p>パフォーマンス担当：<input type="text" name="performanceRole" value="<%= data.performanceRole %>" required></p>
+    <p>個人担当：<input type="text" name="personalRole" value="<%= data.personalRole %>" required></p>
+    <p>メンバーカラー：<input type="text" name="color" value="<%= data.color %>" required></p>
+    <p>生年月日：<input type="date" name="birthday" value="<%= data.birthday %>" required></p>
+    <p>出身地：<input type="text" name="birthplace" value="<%= data.birthplace %>" required></p>
+    <p>紹介文：<br><textarea name="description" required><%= data.description %></textarea></p>
+    <button type="submit">保存</button>
+  </form>
+</body>
+</html>

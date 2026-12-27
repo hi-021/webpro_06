@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>たまごっち図鑑</title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/">アプリ一覧へ戻る</a></p>
+  <h1>たまごっち図鑑</h1>
+  <p><a href="/tamagotchi/create">キャラクターを追加</a></p>
+  <table border="1">
+    <tr><th>ID</th><th>キャラクター名</th><th>性格</th><th>操作</th></tr>
+    <% let number = 0; for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td><td><%= row.name %></td><td><%= row.personality %></td>
+        <td><a href="/tamagotchi/<%= number %>">詳細</a> | <a href="/tamagotchi/edit/<%= number %>">編集</a> | <a href="/tamagotchi/delete/<%= number %>">削除</a></td>
+      </tr>
+      <% number = number + 1; %>
+    <% } %>
+  </table>
+</body>
+</html>

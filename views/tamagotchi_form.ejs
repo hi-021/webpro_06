@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title><%= title %></title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/tamagotchi">一覧へ戻る</a></p>
+  <h1><%= title %></h1>
+  <% if (error !== "") { %><p><%= error %></p><% } %>
+  <form action="<%= action %>" method="POST">
+    <p>キャラクター名：<input type="text" name="name" value="<%= data.name %>" required></p>
+    <p>性格：<input type="text" name="personality" value="<%= data.personality %>" required></p>
+    <p>好きな食べ物：<input type="text" name="favoriteFood" value="<%= data.favoriteFood %>" required></p>
+    <p>嫌いな食べ物：<input type="text" name="dislikedFood" value="<%= data.dislikedFood %>" required></p>
+    <p>特徴：<br><textarea name="description" required><%= data.description %></textarea></p>
+    <button type="submit">保存</button>
+  </form>
+</body>
+</html>

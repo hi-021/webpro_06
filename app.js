@@ -26,235 +26,260 @@ let members = [
   { id: 3, name: "タクヤ", carNumber: 4, performanceRole: "メインダンサー", personalRole: "筋肉担当", color: "緑", birthday: "1994-11-24", birthplace: "東京都", description: "みどりの窓口" }
 ];
 
-const systems = {
-  tamagotchi: {
-    title: "たまごっち図鑑",
-    singular: "キャラクター",
-    records: tamagotchis,
-    columns: [
-      { key: "id", label: "ID" },
-      { key: "name", label: "キャラクター名" },
-      { key: "personality", label: "性格" }
-    ],
-    fields: [
-      { key: "name", label: "キャラクター名", type: "text" },
-      { key: "personality", label: "性格", type: "text" },
-      { key: "favoriteFood", label: "好きな食べ物", type: "text" },
-      { key: "dislikedFood", label: "嫌いな食べ物", type: "text" },
-      { key: "description", label: "特徴", type: "textarea" }
-    ]
-  },
-  convenience: {
-    title: "近所のコンビニ一覧",
-    singular: "店舗",
-    records: convenienceStores,
-    columns: [
-      { key: "id", label: "ID" },
-      { key: "name", label: "店舗名" },
-      { key: "brand", label: "コンビニの種類" }
-    ],
-    fields: [
-      { key: "name", label: "店舗名", type: "text" },
-      { key: "brand", label: "コンビニの種類", type: "text" },
-      { key: "address", label: "住所", type: "text" },
-      { key: "businessHours", label: "営業時間", type: "text" },
-      { key: "facilities", label: "店舗の設備", type: "text" }
-    ]
-  },
-  bullettrain: {
-    title: "超特急メンバー紹介",
-    singular: "メンバー",
-    records: members,
-    columns: [
-      { key: "carNumber", label: "号車" },
-      { key: "name", label: "名前" },
-      { key: "personalRole", label: "個人担当" },
-      { key: "color", label: "メンバーカラー" }
-    ],
-    fields: [
-      { key: "name", label: "メンバー名", type: "text" },
-      { key: "carNumber", label: "号車番号", type: "number" },
-      { key: "performanceRole", label: "パフォーマンス担当", type: "text" },
-      { key: "personalRole", label: "個人担当", type: "text" },
-      { key: "color", label: "メンバーカラー", type: "text" },
-      { key: "birthday", label: "生年月日", type: "date" },
-      { key: "birthplace", label: "出身地", type: "text" },
-      { key: "description", label: "紹介文", type: "textarea" }
-    ]
+function getNextId(data) {
+  let id = 1;
+  for (let row of data) {
+    if (row.id >= id) id = row.id + 1;
   }
-};
-
-function getSystem(name) {
-  if (!Object.prototype.hasOwnProperty.call(systems, name)) return null;
-  return systems[name];
-}
-
-function findRecord(system, id) {
-  for (const record of system.records) {
-    if (record.id === Number(id)) return record;
-  }
-  return null;
-}
-
-function getNextId(records) {
-  let maxId = 0;
-  for (const record of records) {
-    if (record.id > maxId) maxId = record.id;
-  }
-  return maxId + 1;
-}
-
-function getBaseUrl(name) {
-  return "/" + name;
-}
-
-function showList(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  res.render("crud_list", {
-    system: system,
-    baseUrl: getBaseUrl(req.params.system)
-  });
-}
-
-function showDetail(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  const record = findRecord(system, req.params.id);
-  if (record === null) return res.status(404).send("データが見つかりません");
-  res.render("crud_detail", {
-    system: system,
-    record: record,
-    baseUrl: getBaseUrl(req.params.system)
-  });
-}
-
-function showForm(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  res.render("crud_form", {
-    system: system,
-    record: null,
-    baseUrl: getBaseUrl(req.params.system),
-    action: getBaseUrl(req.params.system),
-    error: ""
-  });
-}
-
-function startEdit(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  const record = findRecord(system, req.params.id);
-  if (record === null) return res.status(404).send("データが見つかりません");
-  res.render("crud_form", {
-    system: system,
-    record: record,
-    baseUrl: getBaseUrl(req.params.system),
-    action: getBaseUrl(req.params.system) + "/" + record.id + "/update",
-    error: ""
-  });
-}
-
-function saveRecord(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-
-  const newRecord = {};
-  newRecord.id = getNextId(system.records);
-  let hasError = false;
-  for (const field of system.fields) {
-    const value = String(req.body[field.key] || "").trim();
-    newRecord[field.key] = value;
-    if (value === "") hasError = true;
-  }
-  if (system === systems.bullettrain) {
-    newRecord.carNumber = Number(newRecord.carNumber);
-    if (!Number.isInteger(newRecord.carNumber) || newRecord.carNumber < 1) hasError = true;
-  }
-
-  if (hasError) {
-    res.status(400).render("crud_form", {
-      system: system,
-      record: newRecord,
-      baseUrl: getBaseUrl(req.params.system),
-      action: getBaseUrl(req.params.system),
-      error: "各項目を正しく入力してください。号車番号は1以上の整数にしてください。"
-    });
-    return;
-  }
-
-  system.records.push(newRecord);
-  res.redirect(getBaseUrl(req.params.system));
-}
-
-function updateRecord(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  const record = findRecord(system, req.params.id);
-  if (record === null) return res.status(404).send("データが見つかりません");
-
-  const updatedRecord = {};
-  let hasError = false;
-  for (const field of system.fields) {
-    const value = String(req.body[field.key] || "").trim();
-    if (value === "") hasError = true;
-    updatedRecord[field.key] = value;
-  }
-  if (system === systems.bullettrain) {
-    updatedRecord.carNumber = Number(updatedRecord.carNumber);
-    if (!Number.isInteger(updatedRecord.carNumber) || updatedRecord.carNumber < 1) hasError = true;
-  }
-
-  if (hasError) {
-    res.status(400).render("crud_form", {
-      system: system,
-      record: updatedRecord,
-      baseUrl: getBaseUrl(req.params.system),
-      action: getBaseUrl(req.params.system) + "/" + record.id + "/update",
-      error: "各項目を正しく入力してください。号車番号は1以上の整数にしてください。"
-    });
-    return;
-  }
-  for (const field of system.fields) {
-    record[field.key] = updatedRecord[field.key];
-  }
-  res.redirect(getBaseUrl(req.params.system));
-}
-
-function confirmDelete(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  const record = findRecord(system, req.params.id);
-  if (record === null) return res.status(404).send("データが見つかりません");
-  res.render("crud_delete", {
-    system: system,
-    record: record,
-    baseUrl: getBaseUrl(req.params.system)
-  });
-}
-
-function deleteRecord(req, res) {
-  const system = getSystem(req.params.system);
-  if (system === null) return res.status(404).send("ページが見つかりません");
-  const record = findRecord(system, req.params.id);
-  if (record === null) return res.status(404).send("データが見つかりません");
-  const index = system.records.indexOf(record);
-  system.records.splice(index, 1);
-  res.redirect(getBaseUrl(req.params.system));
+  return id;
 }
 
 app.get("/", (req, res) => {
-  res.render("apps_home", { systems: systems });
+  res.render("apps_home");
 });
 
-app.get("/:system", showList);
-app.get("/:system/create", showForm);
-app.post("/:system", saveRecord);
-app.get("/:system/:id/edit", startEdit);
-app.post("/:system/:id/update", updateRecord);
-app.get("/:system/:id/delete", confirmDelete);
-app.post("/:system/:id/delete", deleteRecord);
-app.get("/:system/:id", showDetail);
+// たまごっち一覧・詳細・追加・編集・削除
+app.get("/tamagotchi", (req, res) => {
+  res.render("tamagotchi", { data: tamagotchis });
+});
+
+app.get("/tamagotchi/create", (req, res) => {
+  const data = { name: "", personality: "", favoriteFood: "", dislikedFood: "", description: "" };
+  res.render("tamagotchi_form", { data: data, action: "/tamagotchi", title: "キャラクターを追加", error: "" });
+});
+
+app.post("/tamagotchi", (req, res) => {
+  const data = {
+    name: req.body.name,
+    personality: req.body.personality,
+    favoriteFood: req.body.favoriteFood,
+    dislikedFood: req.body.dislikedFood,
+    description: req.body.description
+  };
+  if (!data.name || !data.personality || !data.favoriteFood || !data.dislikedFood || !data.description) {
+    res.status(400).render("tamagotchi_form", { data: data, action: "/tamagotchi", title: "キャラクターを追加", error: "すべての項目を入力してください。" });
+    return;
+  }
+  data.id = getNextId(tamagotchis);
+  tamagotchis.push(data);
+  res.redirect("/tamagotchi");
+});
+
+app.get("/tamagotchi/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = tamagotchis[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("tamagotchi_form", { data: data, action: "/tamagotchi/update/" + number, title: "キャラクターを編集", error: "" });
+});
+
+app.post("/tamagotchi/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = tamagotchis[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  const updated = {
+    name: req.body.name,
+    personality: req.body.personality,
+    favoriteFood: req.body.favoriteFood,
+    dislikedFood: req.body.dislikedFood,
+    description: req.body.description
+  };
+  if (!updated.name || !updated.personality || !updated.favoriteFood || !updated.dislikedFood || !updated.description) {
+    res.status(400).render("tamagotchi_form", { data: updated, action: "/tamagotchi/update/" + number, title: "キャラクターを編集", error: "すべての項目を入力してください。" });
+    return;
+  }
+  data.name = updated.name;
+  data.personality = updated.personality;
+  data.favoriteFood = updated.favoriteFood;
+  data.dislikedFood = updated.dislikedFood;
+  data.description = updated.description;
+  res.redirect("/tamagotchi");
+});
+
+app.get("/tamagotchi/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = tamagotchis[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("tamagotchi_delete", { data: data, number: number });
+});
+
+app.post("/tamagotchi/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (tamagotchis[number] === undefined) return res.status(404).send("データが見つかりません");
+  tamagotchis.splice(number, 1);
+  res.redirect("/tamagotchi");
+});
+
+app.get("/tamagotchi/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = tamagotchis[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("tamagotchi_detail", { data: data, number: number });
+});
+
+// 近所のコンビニ一覧・詳細・追加・編集・削除
+app.get("/convenience", (req, res) => {
+  res.render("convenience", { data: convenienceStores });
+});
+
+app.get("/convenience/create", (req, res) => {
+  const data = { name: "", brand: "", address: "", businessHours: "", facilities: "" };
+  res.render("convenience_form", { data: data, action: "/convenience", title: "店舗を追加", error: "" });
+});
+
+app.post("/convenience", (req, res) => {
+  const data = {
+    name: req.body.name,
+    brand: req.body.brand,
+    address: req.body.address,
+    businessHours: req.body.businessHours,
+    facilities: req.body.facilities
+  };
+  if (!data.name || !data.brand || !data.address || !data.businessHours || !data.facilities) {
+    res.status(400).render("convenience_form", { data: data, action: "/convenience", title: "店舗を追加", error: "すべての項目を入力してください。" });
+    return;
+  }
+  data.id = getNextId(convenienceStores);
+  convenienceStores.push(data);
+  res.redirect("/convenience");
+});
+
+app.get("/convenience/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = convenienceStores[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("convenience_form", { data: data, action: "/convenience/update/" + number, title: "店舗情報を編集", error: "" });
+});
+
+app.post("/convenience/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = convenienceStores[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  const updated = {
+    name: req.body.name,
+    brand: req.body.brand,
+    address: req.body.address,
+    businessHours: req.body.businessHours,
+    facilities: req.body.facilities
+  };
+  if (!updated.name || !updated.brand || !updated.address || !updated.businessHours || !updated.facilities) {
+    res.status(400).render("convenience_form", { data: updated, action: "/convenience/update/" + number, title: "店舗情報を編集", error: "すべての項目を入力してください。" });
+    return;
+  }
+  data.name = updated.name;
+  data.brand = updated.brand;
+  data.address = updated.address;
+  data.businessHours = updated.businessHours;
+  data.facilities = updated.facilities;
+  res.redirect("/convenience");
+});
+
+app.get("/convenience/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = convenienceStores[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("convenience_delete", { data: data, number: number });
+});
+
+app.post("/convenience/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (convenienceStores[number] === undefined) return res.status(404).send("データが見つかりません");
+  convenienceStores.splice(number, 1);
+  res.redirect("/convenience");
+});
+
+app.get("/convenience/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = convenienceStores[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("convenience_detail", { data: data, number: number });
+});
+
+// 超特急メンバー一覧・詳細・追加・編集・削除
+app.get("/bullettrain", (req, res) => {
+  res.render("bullettrain", { data: members });
+});
+
+app.get("/bullettrain/create", (req, res) => {
+  const data = { name: "", carNumber: "", performanceRole: "", personalRole: "", color: "", birthday: "", birthplace: "", description: "" };
+  res.render("bullettrain_form", { data: data, action: "/bullettrain", title: "メンバーを追加", error: "" });
+});
+
+app.post("/bullettrain", (req, res) => {
+  const data = {
+    name: req.body.name,
+    carNumber: Number(req.body.carNumber),
+    performanceRole: req.body.performanceRole,
+    personalRole: req.body.personalRole,
+    color: req.body.color,
+    birthday: req.body.birthday,
+    birthplace: req.body.birthplace,
+    description: req.body.description
+  };
+  if (!data.name || !data.carNumber || data.carNumber < 1 || data.carNumber % 1 !== 0 || !data.performanceRole || !data.personalRole || !data.color || !data.birthday || !data.birthplace || !data.description) {
+    res.status(400).render("bullettrain_form", { data: data, action: "/bullettrain", title: "メンバーを追加", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
+    return;
+  }
+  data.id = getNextId(members);
+  members.push(data);
+  res.redirect("/bullettrain");
+});
+
+app.get("/bullettrain/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = members[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("bullettrain_form", { data: data, action: "/bullettrain/update/" + number, title: "メンバー情報を編集", error: "" });
+});
+
+app.post("/bullettrain/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = members[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  const updated = {
+    name: req.body.name,
+    carNumber: Number(req.body.carNumber),
+    performanceRole: req.body.performanceRole,
+    personalRole: req.body.personalRole,
+    color: req.body.color,
+    birthday: req.body.birthday,
+    birthplace: req.body.birthplace,
+    description: req.body.description
+  };
+  if (!updated.name || !updated.carNumber || updated.carNumber < 1 || updated.carNumber % 1 !== 0 || !updated.performanceRole || !updated.personalRole || !updated.color || !updated.birthday || !updated.birthplace || !updated.description) {
+    res.status(400).render("bullettrain_form", { data: updated, action: "/bullettrain/update/" + number, title: "メンバー情報を編集", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
+    return;
+  }
+  data.name = updated.name;
+  data.carNumber = updated.carNumber;
+  data.performanceRole = updated.performanceRole;
+  data.personalRole = updated.personalRole;
+  data.color = updated.color;
+  data.birthday = updated.birthday;
+  data.birthplace = updated.birthplace;
+  data.description = updated.description;
+  res.redirect("/bullettrain");
+});
+
+app.get("/bullettrain/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = members[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("bullettrain_delete", { data: data, number: number });
+});
+
+app.post("/bullettrain/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (members[number] === undefined) return res.status(404).send("データが見つかりません");
+  members.splice(number, 1);
+  res.redirect("/bullettrain");
+});
+
+app.get("/bullettrain/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const data = members[number];
+  if (data === undefined) return res.status(404).send("データが見つかりません");
+  res.render("bullettrain_detail", { data: data, number: number });
+});
 
 app.use((req, res) => {
   res.status(404).send("ページが見つかりません");

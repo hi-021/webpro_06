@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="UTF-8"><title>超特急メンバー紹介</title><link rel="stylesheet" href="/public/apps.css"></head>
+<body>
+  <p><a href="/">アプリ一覧へ戻る</a></p>
+  <h1>超特急メンバー紹介</h1>
+  <p><a href="/bullettrain/create">メンバーを追加</a></p>
+  <table border="1">
+    <tr><th>号車</th><th>名前</th><th>個人担当</th><th>メンバーカラー</th><th>操作</th></tr>
+    <% let number = 0; for (let row of data) { %>
+      <tr>
+        <td><%= row.carNumber %></td><td><%= row.name %></td><td><%= row.personalRole %></td><td><%= row.color %></td>
+        <td><a href="/bullettrain/<%= number %>">詳細</a> | <a href="/bullettrain/edit/<%= number %>">編集</a> | <a href="/bullettrain/delete/<%= number %>">削除</a></td>
+      </tr>
+      <% number = number + 1; %>
+    <% } %>
+  </table>
+</body>
+</html>
