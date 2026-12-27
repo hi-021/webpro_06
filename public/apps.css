@@ -9,6 +9,14 @@ body {
   max-width: 900px;
 }
 
+a {
+  color: #245b86;
+}
+
+a:hover {
+  color: #153b5b;
+}
+
 table {
   border-collapse: collapse;
 }
@@ -20,6 +28,10 @@ td {
   text-align: left;
 }
 
+th {
+  background: #eaf3fa;
+}
+
 input,
 textarea {
   font: inherit;
@@ -28,6 +40,19 @@ textarea {
 textarea {
   width: 360px;
   height: 80px;
+}
+
+button {
+  padding: 5px 12px;
+  border: 1px solid #7898b2;
+  border-radius: 3px;
+  color: #173d5c;
+  background: #eaf3fa;
+  font: inherit;
+}
+
+button:hover {
+  background: #d7e8f5;
 }
 
 .actions a {
