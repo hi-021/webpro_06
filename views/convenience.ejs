@@ -4,13 +4,13 @@
 <body>
   <p><a href="/">アプリ一覧へ戻る</a></p>
   <h1>近所のコンビニ一覧</h1>
-  <p><a href="/convenience/create">店舗を追加</a></p>
+  <p><a href="/convenience/data/create">店舗を追加</a></p>
   <table border="1">
     <tr><th>ID</th><th>店舗名</th><th>コンビニの種類</th><th>操作</th></tr>
     <% let number = 0; for (let row of data) { %>
       <tr>
         <td><%= row.id %></td><td><%= row.name %></td><td><%= row.brand %></td>
-        <td><a href="/convenience/<%= number %>">詳細</a> | <a href="/convenience/edit/<%= number %>">編集</a> | <a href="/convenience/delete/<%= number %>">削除</a></td>
+        <td><a href="/convenience/data/<%= number %>">詳細</a> | <a href="/convenience/data/edit/<%= number %>">編集</a> | <a href="/convenience/data/delete/<%= number %>">削除</a></td>
       </tr>
       <% number = number + 1; %>
     <% } %>

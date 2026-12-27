@@ -39,16 +39,16 @@ app.get("/", (req, res) => {
 });
 
 // たまごっち一覧・詳細・追加・編集・削除
-app.get("/tamagotchi", (req, res) => {
+app.get("/tamagotchi/data", (req, res) => {
   res.render("tamagotchi", { data: tamagotchis });
 });
 
-app.get("/tamagotchi/create", (req, res) => {
+app.get("/tamagotchi/data/create", (req, res) => {
   const data = { name: "", personality: "", favoriteFood: "", dislikedFood: "", description: "" };
-  res.render("tamagotchi_form", { data: data, action: "/tamagotchi", title: "キャラクターを追加", error: "" });
+  res.render("tamagotchi_form", { data: data, action: "/tamagotchi/data", title: "キャラクターを追加", error: "" });
 });
 
-app.post("/tamagotchi", (req, res) => {
+app.post("/tamagotchi/data", (req, res) => {
   const data = {
     name: req.body.name,
     personality: req.body.personality,
@@ -57,22 +57,22 @@ app.post("/tamagotchi", (req, res) => {
     description: req.body.description
   };
   if (!data.name || !data.personality || !data.favoriteFood || !data.dislikedFood || !data.description) {
-    res.status(400).render("tamagotchi_form", { data: data, action: "/tamagotchi", title: "キャラクターを追加", error: "すべての項目を入力してください。" });
+    res.status(400).render("tamagotchi_form", { data: data, action: "/tamagotchi/data", title: "キャラクターを追加", error: "すべての項目を入力してください。" });
     return;
   }
   data.id = getNextId(tamagotchis);
   tamagotchis.push(data);
-  res.redirect("/tamagotchi");
+  res.redirect("/tamagotchi/data");
 });
 
-app.get("/tamagotchi/edit/:number", (req, res) => {
+app.get("/tamagotchi/data/edit/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = tamagotchis[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
-  res.render("tamagotchi_form", { data: data, action: "/tamagotchi/update/" + number, title: "キャラクターを編集", error: "" });
+  res.render("tamagotchi_form", { data: data, action: "/tamagotchi/data/update/" + number, title: "キャラクターを編集", error: "" });
 });
 
-app.post("/tamagotchi/update/:number", (req, res) => {
+app.post("/tamagotchi/data/update/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = tamagotchis[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
@@ -84,7 +84,7 @@ app.post("/tamagotchi/update/:number", (req, res) => {
     description: req.body.description
   };
   if (!updated.name || !updated.personality || !updated.favoriteFood || !updated.dislikedFood || !updated.description) {
-    res.status(400).render("tamagotchi_form", { data: updated, action: "/tamagotchi/update/" + number, title: "キャラクターを編集", error: "すべての項目を入力してください。" });
+    res.status(400).render("tamagotchi_form", { data: updated, action: "/tamagotchi/data/update/" + number, title: "キャラクターを編集", error: "すべての項目を入力してください。" });
     return;
   }
   data.name = updated.name;
@@ -92,24 +92,24 @@ app.post("/tamagotchi/update/:number", (req, res) => {
   data.favoriteFood = updated.favoriteFood;
   data.dislikedFood = updated.dislikedFood;
   data.description = updated.description;
-  res.redirect("/tamagotchi");
+  res.redirect("/tamagotchi/data");
 });
 
-app.get("/tamagotchi/delete/:number", (req, res) => {
+app.get("/tamagotchi/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = tamagotchis[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
   res.render("tamagotchi_delete", { data: data, number: number });
 });
 
-app.post("/tamagotchi/delete/:number", (req, res) => {
+app.post("/tamagotchi/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   if (tamagotchis[number] === undefined) return res.status(404).send("データが見つかりません");
   tamagotchis.splice(number, 1);
-  res.redirect("/tamagotchi");
+  res.redirect("/tamagotchi/data");
 });
 
-app.get("/tamagotchi/:number", (req, res) => {
+app.get("/tamagotchi/data/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = tamagotchis[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
@@ -117,16 +117,16 @@ app.get("/tamagotchi/:number", (req, res) => {
 });
 
 // 近所のコンビニ一覧・詳細・追加・編集・削除
-app.get("/convenience", (req, res) => {
+app.get("/convenience/data", (req, res) => {
   res.render("convenience", { data: convenienceStores });
 });
 
-app.get("/convenience/create", (req, res) => {
+app.get("/convenience/data/create", (req, res) => {
   const data = { name: "", brand: "", address: "", businessHours: "", facilities: "" };
-  res.render("convenience_form", { data: data, action: "/convenience", title: "店舗を追加", error: "" });
+  res.render("convenience_form", { data: data, action: "/convenience/data", title: "店舗を追加", error: "" });
 });
 
-app.post("/convenience", (req, res) => {
+app.post("/convenience/data", (req, res) => {
   const data = {
     name: req.body.name,
     brand: req.body.brand,
@@ -135,22 +135,22 @@ app.post("/convenience", (req, res) => {
     facilities: req.body.facilities
   };
   if (!data.name || !data.brand || !data.address || !data.businessHours || !data.facilities) {
-    res.status(400).render("convenience_form", { data: data, action: "/convenience", title: "店舗を追加", error: "すべての項目を入力してください。" });
+    res.status(400).render("convenience_form", { data: data, action: "/convenience/data", title: "店舗を追加", error: "すべての項目を入力してください。" });
     return;
   }
   data.id = getNextId(convenienceStores);
   convenienceStores.push(data);
-  res.redirect("/convenience");
+  res.redirect("/convenience/data");
 });
 
-app.get("/convenience/edit/:number", (req, res) => {
+app.get("/convenience/data/edit/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = convenienceStores[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
-  res.render("convenience_form", { data: data, action: "/convenience/update/" + number, title: "店舗情報を編集", error: "" });
+  res.render("convenience_form", { data: data, action: "/convenience/data/update/" + number, title: "店舗情報を編集", error: "" });
 });
 
-app.post("/convenience/update/:number", (req, res) => {
+app.post("/convenience/data/update/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = convenienceStores[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
@@ -162,7 +162,7 @@ app.post("/convenience/update/:number", (req, res) => {
     facilities: req.body.facilities
   };
   if (!updated.name || !updated.brand || !updated.address || !updated.businessHours || !updated.facilities) {
-    res.status(400).render("convenience_form", { data: updated, action: "/convenience/update/" + number, title: "店舗情報を編集", error: "すべての項目を入力してください。" });
+    res.status(400).render("convenience_form", { data: updated, action: "/convenience/data/update/" + number, title: "店舗情報を編集", error: "すべての項目を入力してください。" });
     return;
   }
   data.name = updated.name;
@@ -170,24 +170,24 @@ app.post("/convenience/update/:number", (req, res) => {
   data.address = updated.address;
   data.businessHours = updated.businessHours;
   data.facilities = updated.facilities;
-  res.redirect("/convenience");
+  res.redirect("/convenience/data");
 });
 
-app.get("/convenience/delete/:number", (req, res) => {
+app.get("/convenience/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = convenienceStores[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
   res.render("convenience_delete", { data: data, number: number });
 });
 
-app.post("/convenience/delete/:number", (req, res) => {
+app.post("/convenience/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   if (convenienceStores[number] === undefined) return res.status(404).send("データが見つかりません");
   convenienceStores.splice(number, 1);
-  res.redirect("/convenience");
+  res.redirect("/convenience/data");
 });
 
-app.get("/convenience/:number", (req, res) => {
+app.get("/convenience/data/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = convenienceStores[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
@@ -195,16 +195,16 @@ app.get("/convenience/:number", (req, res) => {
 });
 
 // 超特急メンバー一覧・詳細・追加・編集・削除
-app.get("/bullettrain", (req, res) => {
+app.get("/bullettrain/data", (req, res) => {
   res.render("bullettrain", { data: members });
 });
 
-app.get("/bullettrain/create", (req, res) => {
+app.get("/bullettrain/data/create", (req, res) => {
   const data = { name: "", carNumber: "", performanceRole: "", personalRole: "", color: "", birthday: "", birthplace: "", description: "" };
-  res.render("bullettrain_form", { data: data, action: "/bullettrain", title: "メンバーを追加", error: "" });
+  res.render("bullettrain_form", { data: data, action: "/bullettrain/data", title: "メンバーを追加", error: "" });
 });
 
-app.post("/bullettrain", (req, res) => {
+app.post("/bullettrain/data", (req, res) => {
   const data = {
     name: req.body.name,
     carNumber: Number(req.body.carNumber),
@@ -216,22 +216,22 @@ app.post("/bullettrain", (req, res) => {
     description: req.body.description
   };
   if (!data.name || !data.carNumber || data.carNumber < 1 || data.carNumber % 1 !== 0 || !data.performanceRole || !data.personalRole || !data.color || !data.birthday || !data.birthplace || !data.description) {
-    res.status(400).render("bullettrain_form", { data: data, action: "/bullettrain", title: "メンバーを追加", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
+    res.status(400).render("bullettrain_form", { data: data, action: "/bullettrain/data", title: "メンバーを追加", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
     return;
   }
   data.id = getNextId(members);
   members.push(data);
-  res.redirect("/bullettrain");
+  res.redirect("/bullettrain/data");
 });
 
-app.get("/bullettrain/edit/:number", (req, res) => {
+app.get("/bullettrain/data/edit/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = members[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
-  res.render("bullettrain_form", { data: data, action: "/bullettrain/update/" + number, title: "メンバー情報を編集", error: "" });
+  res.render("bullettrain_form", { data: data, action: "/bullettrain/data/update/" + number, title: "メンバー情報を編集", error: "" });
 });
 
-app.post("/bullettrain/update/:number", (req, res) => {
+app.post("/bullettrain/data/update/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = members[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
@@ -246,7 +246,7 @@ app.post("/bullettrain/update/:number", (req, res) => {
     description: req.body.description
   };
   if (!updated.name || !updated.carNumber || updated.carNumber < 1 || updated.carNumber % 1 !== 0 || !updated.performanceRole || !updated.personalRole || !updated.color || !updated.birthday || !updated.birthplace || !updated.description) {
-    res.status(400).render("bullettrain_form", { data: updated, action: "/bullettrain/update/" + number, title: "メンバー情報を編集", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
+    res.status(400).render("bullettrain_form", { data: updated, action: "/bullettrain/data/update/" + number, title: "メンバー情報を編集", error: "各項目を入力してください。号車番号は1以上の整数にしてください。" });
     return;
   }
   data.name = updated.name;
@@ -257,24 +257,24 @@ app.post("/bullettrain/update/:number", (req, res) => {
   data.birthday = updated.birthday;
   data.birthplace = updated.birthplace;
   data.description = updated.description;
-  res.redirect("/bullettrain");
+  res.redirect("/bullettrain/data");
 });
 
-app.get("/bullettrain/delete/:number", (req, res) => {
+app.get("/bullettrain/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = members[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
   res.render("bullettrain_delete", { data: data, number: number });
 });
 
-app.post("/bullettrain/delete/:number", (req, res) => {
+app.post("/bullettrain/data/delete/:number", (req, res) => {
   const number = Number(req.params.number);
   if (members[number] === undefined) return res.status(404).send("データが見つかりません");
   members.splice(number, 1);
-  res.redirect("/bullettrain");
+  res.redirect("/bullettrain/data");
 });
 
-app.get("/bullettrain/:number", (req, res) => {
+app.get("/bullettrain/data/:number", (req, res) => {
   const number = Number(req.params.number);
   const data = members[number];
   if (data === undefined) return res.status(404).send("データが見つかりません");
